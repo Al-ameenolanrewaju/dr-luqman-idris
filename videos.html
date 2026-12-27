@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c27">
+  <meta name="description" content="Watch talks and recorded programs from Dr. Luqman Idris Sekoni.">
+  <title>Videos | Dr. Luqman Idris Sekoni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="script.js?v=dr-2026-11-11-2" defer></script><script src="video-admin.js?v=event-page-gate-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Dr. Luqman Idris Sekoni home"><span class="brand-mark" aria-hidden="true">LS</span><span class="brand-name">Dr. Luqman Idris Sekoni<small>Knowledge · Reflection · Community</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Toggle navigation</span><span></span><span></span><span></span></button><nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="videos.html">Videos</a><a href="events.html">Events</a><a href="live.html">Live program</a><a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav></div></header>
+  <main id="main">
+    <section class="page-hero"><div class="container video-page-hero-content"><div><p class="eyebrow"><span class="eyebrow-line"></span> Watch & learn</p><h1>Ideas worth<br><em>spending time with.</em></h1><p class="page-lead">Watch talks and recorded programs from the shared video library.</p></div><div class="video-admin-action"><a class="button button-green video-add-button" href="admin-login.html" aria-label="Admin sign-in to add or record a video" title="Admin sign-in"><span aria-hidden="true">+</span></a><p>Admin only — please do not click.</p></div></div></section>
+    <section class="section-pad video-section"><div class="container"><div class="video-intro"><div><p class="eyebrow eyebrow-dark">The video library</p><h2>Find a moment to <em>watch.</em></h2></div><p>Watch the videos below, or send a video suggestion using the form.</p></div>
+      <label class="video-search-label" for="video-search">Search videos</label>
+      <input class="video-search" id="video-search" type="search" placeholder="Search by video title or file name..." data-video-search>
+      <label class="video-search-label" for="video-category-filter">Filter by category</label>
+      <select class="video-search" id="video-category-filter" data-video-category-filter>
+        <option value="">All categories</option>
+        <option>Quran</option>
+        <option>Hadith</option>
+        <option>Islamic Lectures</option>
+        <option>Reflections</option>
+        <option>Community Events</option>
+        <option>Other</option>
+        <option value="Uncategorized">Uncategorized</option>
+      </select>
+      <p class="video-search-status" data-video-search-status aria-live="polite"></p>
+      <div class="video-grid" data-video-gallery>
+        <article class="video-card" data-category="uncategorized"><video class="local-video" controls preload="metadata" playsinline aria-label="Play video file qq..mp4"><source src="vedio/qq..mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-info"><span class="video-category">Uncategorized</span><h3>Untitled video</h3><p>File: qq..mp4</p></div></article>
+      </div>
+      <section class="saved-video-section" aria-labelledby="saved-videos-title">
+        <div class="saved-video-heading"><div><p class="eyebrow eyebrow-dark">Shared website library</p><h2 id="saved-videos-title">More videos.</h2></div><p>Videos in the shared library are available to visitors on all devices.</p></div>
+        <div class="video-grid" data-persistent-video-gallery></div>
+        <p class="form-status" data-saved-video-status aria-live="polite">Loading saved videos…</p>
+      </section>
+      <section class="video-submit" aria-labelledby="video-submit-title"><div class="video-submit-copy"><p class="eyebrow eyebrow-dark">Share a video</p><h2 id="video-submit-title">Have one to <em>suggest?</em></h2><p>Send the video title and a shareable link. This form opens your email app with the message ready to send.</p><p class="video-submit-note">Please upload the video to a file-sharing or video service first, then paste its link here. This website can’t attach or store video files.</p></div><form class="contact-form" data-email-form="video"><label for="video-name">Your name</label><input id="video-name" name="name" autocomplete="name" required placeholder="How should we address you?"><label for="video-email">Your email address</label><input id="video-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="video-title">Video title</label><input id="video-title" name="videoTitle" required placeholder="Title of the video"><label for="video-url">Video link</label><input id="video-url" name="videoUrl" type="url" required placeholder="https://"><label for="video-message">Message (optional)</label><textarea id="video-message" name="message" rows="4" placeholder="Add any details you’d like to share..."></textarea><button class="button button-green" type="submit">Email video suggestion <span aria-hidden="true">↗</span></button><p class="form-status" data-form-status aria-live="polite"></p></form></section>
+    </div></section>
+    <section class="closing-cta"><div class="container closing-inner"><div><p class="eyebrow">Join the next one</p><h2>Some conversations<br>are better <em>live.</em></h2></div><a class="button button-outline" href="live.html">See live programs <span aria-hidden="true">→</span></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">LS</span><span class="brand-name">Dr. Luqman Idris Sekoni<small>Knowledge · Reflection · Community</small></span></a><p>© <span data-year></span> Dr. Luqman Idris Sekoni</p><div class="footer-links"><a href="contact.html">Contact</a><a href="live.html">Live program</a></div></div></footer>
+</body>
+</html>

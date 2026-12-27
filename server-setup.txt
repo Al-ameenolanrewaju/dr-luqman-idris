@@ -1,0 +1,57 @@
+SERVER SETUP (PHP + MySQL hosting)
+===================================
+
+The video and event manager now uses the hosting server. Videos and events saved
+in a browser by the previous version do not automatically migrate. Re-upload
+videos and re-enter events after setup.
+
+1. In cPanel, create a MySQL database and a database user. Give that user
+   permissions on the new database.
+2. In phpMyAdmin, select that database and import api/schema.sql.
+   If the videos table already exists from an earlier setup, run this once to
+   add category support: ALTER TABLE videos ADD COLUMN category VARCHAR(40)
+   NOT NULL DEFAULT 'Other';
+3. Upload the site files and the api folder into the website document root.
+   Keep HTTPS enabled, and make sure hidden files are shown so api/.htaccess is
+   uploaded too.
+4. Create a file named dr-private-config.php one directory ABOVE the document
+   root (commonly the account home directory, outside public_html). Copy the
+   example below, replace every placeholder, and choose a new, long, unique
+   admin password. Do not upload this file into the public website folder.
+5. In that private file, set storage_dir to an absolute writable directory
+   outside the document root. For example: /home/CPANEL_USER/dr-video-storage.
+   The PHP process must be allowed to create and write to that directory.
+6. In cPanel MultiPHP INI Editor, make post_max_size larger than
+   upload_max_filesize and set both above the size of videos you intend to add.
+   The API default per-video limit is 512 MiB; change max_video_bytes in the
+   private config if your host has a lower limit. For example, set
+   upload_max_filesize=512M and post_max_size=520M, if your host permits them.
+7. Open https://YOUR_DOMAIN/api/index.php?action=session. A JSON response with
+   "authenticated":false means the API is reachable. If there is an error,
+   check the cPanel PHP error log, database settings, and PHP PDO MySQL support.
+   The config file must be exactly named dr-private-config.php and sit one
+   directory above the active domain document root. A sign-in error about server
+   setup means the PHP endpoint is running but cannot load that private config.
+
+Private config example (save as dr-private-config.php outside the web root):
+
+<?php
+return [
+    'database' => [
+        'host' => 'localhost',
+        'name' => 'CPANEL_DATABASE_NAME',
+        'user' => 'CPANEL_DATABASE_USER',
+        'password' => 'DATABASE_PASSWORD',
+        'charset' => 'utf8mb4',
+    ],
+    'admin_password' => 'REPLACE_WITH_A_NEW_LONG_UNIQUE_PASSWORD',
+    'storage_dir' => '/home/CPANEL_USER/dr-video-storage',
+    'max_video_bytes' => 536870912,
+];
+
+Events and uploaded videos are publicly viewable and sync across devices through
+the server. Only the signed-in administrator can create or delete events and
+upload or delete videos. The plus button leads to admin sign-in.
+Set the hosting PHP version to PHP 8.0 or later and ensure PDO MySQL is enabled.
+The admin password must be at least 12 characters. The site must be opened via
+its HTTPS domain, not as file:// files.

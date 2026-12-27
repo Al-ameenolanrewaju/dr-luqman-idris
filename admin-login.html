@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c27">
+  <meta name="description" content="Admin password entry for the video and event studio.">
+  <title>Admin access | Dr. Luqman Idris Sekoni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="script.js?v=dr-2026-11-11-3" defer></script><script src="video-admin.js?v=event-page-gate-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Dr. Luqman Idris Sekoni home"><span class="brand-mark" aria-hidden="true">LS</span><span class="brand-name">Dr. Luqman Idris Sekoni<small>Knowledge · Reflection · Community</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Toggle navigation</span><span></span><span></span><span></span></button><nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="videos.html">Videos</a><a href="events.html">Events</a><a href="live.html">Live program</a><a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav></div></header>
+  <main id="main">
+    <section class="page-hero"><div class="container"><p class="eyebrow"><span class="eyebrow-line"></span> Admin access</p><h1>Video studio<br><em>sign in.</em></h1><p class="page-lead">Enter the admin password to continue to the video and event studio.</p></div></section>
+    <section class="section-pad contact-section">
+      <div class="container">
+        <div class="login-layout">
+          <div class="login-copy"><p class="eyebrow eyebrow-dark">Restricted area</p><h2>For the <em>admin only.</em></h2><p>Sign in to manage shared videos and public events.</p></div>
+          <form class="login-panel" data-admin-gate>
+            <label class="studio-label" id="gate-password-label" for="gate-password">Admin password</label>
+            <input class="studio-input" id="gate-password" type="password" autocomplete="current-password" required>
+            <button class="button button-green" type="submit">Continue to studio <span aria-hidden="true">→</span></button>
+            <p class="form-status login-error" data-gate-status aria-live="polite"></p>
+            <p class="studio-status">Use the normal website password to access the studio.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">LS</span><span class="brand-name">Dr. Luqman Idris Sekoni<small>Knowledge · Reflection · Community</small></span></a><p>© <span data-year></span> Dr. Luqman Idris Sekoni</p><div class="footer-links"><a href="videos.html">Videos</a><a href="contact.html">Contact</a></div></div></footer>
+</body>
+</html>

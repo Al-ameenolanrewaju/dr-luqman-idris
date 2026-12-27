@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c27">
+  <meta name="description" content="Admin studio for managing videos and events on the website.">
+  <title>Admin Studio | Dr. Luqman Idris Sekoni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="script.js?v=dr-2026-11-11-2" defer></script><script src="video-admin.js?v=event-page-gate-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Dr. Luqman Idris Sekoni home"><span class="brand-mark" aria-hidden="true">LS</span><span class="brand-name">Dr. Luqman Idris Sekoni<small>Knowledge · Reflection · Community</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Toggle navigation</span><span></span><span></span><span></span></button><nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="videos.html">Videos</a><a href="events.html">Events</a><a href="live.html">Live program</a><a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></nav></div></header>
+  <main id="main">
+    <section class="page-hero"><div class="container"><p class="eyebrow"><span class="eyebrow-line"></span> Admin studio</p><h1>Manage your<br><em>website.</em></h1><p class="page-lead">Upload videos, record talks, and publish events from one place.</p></div></section>
+    <section class="section-pad contact-section">
+      <div class="container">
+        <p class="form-status server-status" data-studio-error role="status" hidden></p>
+        <section class="studio-content" data-video-admin hidden>
+          <div class="studio-toolbar"><div><p class="eyebrow eyebrow-dark">Admin studio</p><h2>Manage your <em>website.</em></h2></div><div class="studio-toolbar-actions"><a class="button button-outline" href="#event-manager-title">Manage events</a><button class="button button-outline" type="button" data-lock-studio>Sign out</button></div></div>
+          <div class="studio-grid">
+            <section class="studio-panel" aria-labelledby="camera-title">
+              <p class="eyebrow eyebrow-dark">Record with camera</p>
+              <h2 id="camera-title">Make a new <em>recording.</em></h2>
+              <p class="studio-description">Allow camera and microphone access, then start and stop your recording. The finished video is uploaded to your website.</p>
+              <label class="studio-label" for="recording-name">Video title</label>
+              <input class="studio-input" id="recording-name" type="text" maxlength="150" placeholder="Give your recording a title">
+              <label class="studio-label" for="recording-category">Video category</label>
+              <select class="studio-input" id="recording-category">
+                <option>Quran</option>
+                <option>Hadith</option>
+                <option>Islamic Lectures</option>
+                <option>Reflections</option>
+                <option>Community Events</option>
+                <option selected>Other</option>
+              </select>
+              <video class="camera-preview" data-camera-preview autoplay muted playsinline hidden></video>
+              <div class="studio-actions">
+                <button class="button button-green" type="button" data-camera-on>Turn on camera <span aria-hidden="true">◉</span></button>
+                <button class="button button-green" type="button" data-record-start disabled>Start recording <span aria-hidden="true">●</span></button>
+                <button class="button button-outline studio-stop" type="button" data-record-stop disabled>Stop & save <span aria-hidden="true">■</span></button>
+                <button class="studio-text-button" type="button" data-camera-off disabled>Turn off camera</button>
+              </div>
+              <p class="form-status studio-status" data-camera-status aria-live="polite">Camera recording requires permission. It works on HTTPS or localhost.</p>
+            </section>
+            <section class="studio-panel" aria-labelledby="upload-title">
+              <p class="eyebrow eyebrow-dark">Upload a video</p>
+              <h2 id="upload-title">Choose a <em>video file.</em></h2>
+              <p class="studio-description">Select a video file from your device. It will be uploaded to private server storage and listed on the public Videos page.</p>
+              <label class="studio-label" for="studio-video-category">Video category</label>
+              <select class="studio-input" id="studio-video-category">
+                <option>Quran</option>
+                <option>Hadith</option>
+                <option>Islamic Lectures</option>
+                <option>Reflections</option>
+                <option>Community Events</option>
+                <option selected>Other</option>
+              </select>
+              <label class="studio-label" for="studio-video-files">Video files</label>
+              <input class="studio-input studio-file-input" id="studio-video-files" type="file" accept="video/*,.mp4,.webm,.ogg,.mov,.avi,.mkv" multiple>
+              <button class="button button-green" type="button" data-save-files>Save selected videos <span aria-hidden="true">＋</span></button>
+              <p class="form-status studio-status" data-file-status aria-live="polite"></p>
+            </section>
+          </div>
+          <section class="studio-library" aria-labelledby="studio-library-title">
+            <div class="saved-video-heading"><div><p class="eyebrow eyebrow-dark">Shared website library</p><h2 id="studio-library-title">Your videos.</h2></div><a class="text-link" href="videos.html">View video library <span aria-hidden="true">→</span></a></div>
+            <div class="video-grid" data-managed-video-gallery></div>
+            <p class="form-status" data-managed-video-status aria-live="polite">Loading saved videos…</p>
+          </section>
+          <section class="event-manager" data-private-events hidden aria-labelledby="event-manager-title">
+            <div class="studio-toolbar"><div><p class="eyebrow eyebrow-dark">Event manager</p><h2 id="event-manager-title">Manage <em>events.</em></h2></div><a class="text-link" href="events.html">View public events <span aria-hidden="true">→</span></a></div>
+            <div class="event-editor">
+              <form class="event-form" data-event-form>
+                <label for="event-title">Event title</label>
+                <input id="event-title" name="title" maxlength="150" required placeholder="e.g. Community learning session">
+                <label for="event-date">Date and time</label>
+                <input id="event-date" name="date" type="datetime-local" required>
+                <label for="event-location">Location</label>
+                <input id="event-location" name="location" maxlength="200" placeholder="Venue or online">
+                <label for="event-description">Public event description</label>
+                <textarea id="event-description" name="description" rows="4" maxlength="1500" required placeholder="Share event details with visitors..."></textarea>
+                <button class="button button-green" type="submit">Publish event <span aria-hidden="true">＋</span></button>
+                <p class="form-status" data-event-form-status aria-live="polite"></p>
+              </form>
+              <div class="event-manager-list">
+                <h3>Saved events</h3>
+                <div class="event-grid event-grid-compact" data-managed-events></div>
+                <p class="form-status" data-managed-events-status aria-live="polite">Loading events…</p>
+              </div>
+            </div>
+            <p class="studio-storage-note">Published events are public and visible to all website visitors.</p>
+          </section>
+          <p class="studio-storage-note">Videos are stored on your hosting account and can be watched by visitors on any device. Only the signed-in administrator can upload or delete videos.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">LS</span><span class="brand-name">Dr. Luqman Idris Sekoni<small>Knowledge · Reflection · Community</small></span></a><p>© <span data-year></span> Dr. Luqman Idris Sekoni</p><div class="footer-links"><a href="videos.html">Videos</a><a href="contact.html">Contact</a></div></div></footer>
+  <script>
+    (function () {
+      const auth = localStorage.getItem('dr-admin-auth') === 'true';
+      const studioSection = document.querySelector('[data-video-admin]');
+      if (!studioSection) return;
+      if (!auth) {
+        window.location.replace('admin-login.html?next=add-video.html');
+        return;
+      }
+      studioSection.hidden = false;
+    })();
+  </script>
+</body>
+</html>
