@@ -90,94 +90,6 @@ function createLocalVideoRecord(file, title, category) {
 }
 
 async function siteApi(action, options = {}) {
-  const localAuth = localStorage.getItem("dr-admin-auth") === "true";
-  const isLocalMode = location.protocol === "file:" || !window.fetch;
-
-  if (isLocalMode) {
-    if (action === "login") {
-      const password = options.body && typeof options.body === "object" ? String(options.body.password || "") : "";
-      if (password !== "sekoni12345678") {
-        throw new Error("Wrong password. Please try again.");
-      }
-      localStorage.setItem("dr-admin-auth", "true");
-      return { authenticated: true, csrfToken: "local" };
-    }
-
-    if (action === "session") {
-      return { authenticated: localAuth, csrfToken: "local" };
-    }
-
-    if (action === "logout") {
-      localStorage.removeItem("dr-admin-auth");
-      return {};
-    }
-
-    if (action === "videos") {
-      if (options.method === "DELETE" && options.id) {
-        const videos = getStoredItems("dr-videos", []);
-        const nextVideos = videos.filter((video) => video.id !== options.id);
-        await deleteLocalVideoFile(options.id);
-        saveStoredItems("dr-videos", nextVideos);
-        return { videos: nextVideos };
-      }
-      if (options.method === "POST" && options.body instanceof FormData) {
-        const file = options.body.get("video");
-        const title = String(options.body.get("title") || "").trim();
-        const category = String(options.body.get("category") || "Other");
-        if (!file) throw new Error("No video file was supplied.");
-        const videos = getStoredItems("dr-videos", []);
-        const record = createLocalVideoRecord(file, title, category);
-        await storeLocalVideoFile(record.id, file);
-        const nextVideos = [record, ...videos];
-        saveStoredItems("dr-videos", nextVideos);
-        return { videos: nextVideos };
-      }
-      return { videos: getStoredItems("dr-videos", []) };
-    }
-
-    if (action === "events") {
-      if (options.method === "DELETE" && options.id) {
-        const events = getStoredItems("dr-events", []);
-        const nextEvents = events.filter((event) => event.id !== options.id);
-        saveStoredItems("dr-events", nextEvents);
-        return { events: nextEvents };
-      }
-      if (options.method === "POST" && options.body && typeof options.body === "object") {
-        const payload = options.body;
-        const eventRecord = {
-          id: `local-event-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
-          title: String(payload.title || "Untitled event").trim(),
-          date: payload.date || new Date().toISOString(),
-          event_date: payload.date || new Date().toISOString(),
-          location: String(payload.location || "").trim(),
-          description: String(payload.description || "").trim(),
-        };
-        const events = getStoredItems("dr-events", []);
-        const nextEvents = [eventRecord, ...events];
-        saveStoredItems("dr-events", nextEvents);
-        return { events: nextEvents };
-      }
-      return { events: getStoredItems("dr-events", []) };
-    }
-
-    if (action === "upload") {
-      if (options.method === "POST" && options.body instanceof FormData) {
-        const file = options.body.get("video");
-        const title = String(options.body.get("title") || "").trim();
-        const category = String(options.body.get("category") || "Other");
-        if (!file) throw new Error("No video file was supplied.");
-        const videos = getStoredItems("dr-videos", []);
-        const record = createLocalVideoRecord(file, title, category);
-        await storeLocalVideoFile(record.id, file);
-        const nextVideos = [record, ...videos];
-        saveStoredItems("dr-videos", nextVideos);
-        return { ok: true, videos: nextVideos };
-      }
-    }
-
-    return {};
-  }
-
   const url = `${API_ENDPOINT}?action=${encodeURIComponent(action)}${options.id ? `&id=${encodeURIComponent(options.id)}` : ""}`;
   const request = {
     method: options.method || "GET",
@@ -193,37 +105,21 @@ async function siteApi(action, options = {}) {
     request.body = JSON.stringify(options.body);
   }
 
+  let response;
   try {
-    const response = await fetch(url, request);
-    let data;
-    try {
-      data = await response.json();
-    } catch {
-      throw new Error("The site service returned an invalid response. Check that the PHP API files are installed on the hosted site.");
-    }
-    if (!response.ok) throw new Error(data.error || `The site service returned error ${response.status}.`);
-    return data;
-  } catch (error) {
-    if (action === "login") {
-      throw error;
-    }
-    if (action === "session") {
-      return { authenticated: localAuth, csrfToken: "local" };
-    }
-    if (action === "logout") {
-      localStorage.removeItem("dr-admin-auth");
-      return {};
-    }
-    if (action === "videos") {
-      return { videos: getStoredItems("dr-videos", []) };
-    }
-    if (action === "events") {
-      return { events: getStoredItems("dr-events", []) };
-    }
-    throw error;
+    response = await fetch(url, request);
+  } catch {
+    throw new Error("The website service could not be reached. Please try again later.");
   }
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("The website service returned an invalid response. Check the server API setup.");
+  }
+  if (!response.ok) throw new Error(data.error || `The website service returned error ${response.status}.`);
+  return data;
 }
-
 function showStatus(element, message, isError = false) {
   if (!element) return;
   element.textContent = message;
@@ -361,23 +257,6 @@ async function refreshPublicEvents() {
   const publicStatus = document.querySelector("[data-public-events-status]");
   const homeGallery = document.querySelector("[data-home-next-event]");
   if (!publicGallery && !homeGallery) return;
-
-  const protectedSchedule = document.querySelector("[data-private-event-content]");
-  const eventAccessGranted = !protectedSchedule || sessionStorage.getItem("dr-events-access") === "true";
-  if (!eventAccessGranted || localStorage.getItem("dr-admin-auth") !== "true") {
-    if (publicGallery) {
-      publicGallery.replaceChildren();
-      showStatus(publicStatus, "Sign in to view the event schedule.");
-    }
-    if (homeGallery) {
-      const signInLink = document.createElement("a");
-      signInLink.className = "text-link";
-      signInLink.href = "events.html";
-      signInLink.textContent = "Sign in to view upcoming events";
-      homeGallery.replaceChildren(signInLink);
-    }
-    return;
-  }
 
   try {
     const { events } = await siteApi("events");
