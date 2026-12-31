@@ -1,1 +1,4 @@
 *.mp4
+dr-private-config.php
+dr-video-storage/
+*.log
