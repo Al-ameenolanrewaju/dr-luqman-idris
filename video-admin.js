@@ -372,7 +372,6 @@ async function loadManagedEvents(gallery, status) {
 
 async function signOut() {
   await siteApi("logout", { method: "POST", csrf: true });
-  sessionStorage.removeItem("dr-events-access");
   window.location.href = "admin-login.html";
 }
 
@@ -380,37 +379,6 @@ const searchInput = document.querySelector("[data-video-search]");
 if (searchInput) searchInput.addEventListener("input", filterVideoCards);
 const categoryFilter = document.querySelector("[data-video-category-filter]");
 if (categoryFilter) categoryFilter.addEventListener("change", filterVideoCards);
-const eventsPasswordForm = document.querySelector("[data-events-password-form]");
-if (eventsPasswordForm) {
-  const eventsPasswordGate = document.querySelector("[data-events-password-gate]");
-  const protectedSchedule = document.querySelector("[data-private-event-content]");
-  const eventsPasswordInput = document.querySelector("#events-password");
-  const eventsPasswordStatus = document.querySelector("[data-events-password-status]");
-  const hasEventAccess = sessionStorage.getItem("dr-events-access") === "true"
-    && localStorage.getItem("dr-admin-auth") === "true";
-  eventsPasswordGate.hidden = hasEventAccess;
-  protectedSchedule.hidden = !hasEventAccess;
-
-  eventsPasswordForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const submitButton = eventsPasswordForm.querySelector('button[type="submit"]');
-    submitButton.disabled = true;
-    try {
-      await siteApi("login", { method: "POST", body: { password: eventsPasswordInput.value } });
-      localStorage.setItem("dr-admin-auth", "true");
-      sessionStorage.setItem("dr-events-access", "true");
-      eventsPasswordInput.value = "";
-      eventsPasswordGate.hidden = true;
-      protectedSchedule.hidden = false;
-      await refreshPublicEvents();
-    } catch (error) {
-      showStatus(eventsPasswordStatus, error.message, true);
-      eventsPasswordInput.focus();
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
-}
 refreshPublicVideos();
 refreshPublicEvents();
 
@@ -446,13 +414,7 @@ if (studio) {
   const uploadButton = document.querySelector("[data-save-files]");
 
   if (location.protocol === "file:") {
-    const isLoggedIn = localStorage.getItem("dr-admin-auth") === "true";
-    studio.hidden = !isLoggedIn;
-    if (!isLoggedIn) {
-      window.location.replace("admin-login.html?next=add-video.html");
-    } else {
-      loadManagedVideos(videoGallery, videoStatus);
-    }
+    window.location.replace("admin-login.html?next=add-video.html");
   }
   const uploadStatus = document.querySelector("[data-file-status]");
   const cameraButton = document.querySelector("[data-camera-on]");
@@ -637,13 +599,7 @@ if (privateEvents) {
     }
   }
   if (location.protocol === "file:") {
-    const authState = localStorage.getItem("dr-admin-auth") === "true";
-    privateEvents.hidden = !authState;
-    if (authState) {
-      loadManagedEvents(eventsGallery, eventsStatus);
-    } else if (adminLink) {
-      adminLink.hidden = false;
-    }
+    if (adminLink) adminLink.hidden = false;
   } else {
     updateEventsPage();
   }
