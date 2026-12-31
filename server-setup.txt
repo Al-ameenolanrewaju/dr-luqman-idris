@@ -52,6 +52,6 @@ return [
 Events and uploaded videos are publicly viewable and sync across devices through
 the server. Only the signed-in administrator can create or delete events and
 upload or delete videos. The plus button leads to admin sign-in.
-Set the hosting PHP version to PHP 8.0 or later and ensure PDO MySQL is enabled.
-The admin password must be at least 12 characters. The site must be opened via
+Set the hosting PHP version to PHP 8.1 or later and enable PDO MySQL, Fileinfo, and mbstring. The API files are included in api/; import api/schema.sql before opening the site.
+The admin password must be at least 16 characters. It is stored only in dr-private-config.php outside the public web root; never put it in JavaScript, HTML, or a committed file. The admin API uses a server-side session and CSRF token. The public video and event lists are read-only; only authenticated admins can upload, delete, or publish. The site must be opened via
 its HTTPS domain, not as file:// files.
