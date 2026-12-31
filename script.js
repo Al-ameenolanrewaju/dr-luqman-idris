@@ -1,4 +1,3 @@
-const DEFAULT_ADMIN_PASSWORD = "sekoni12345678";
 const LANGUAGE_TEXT = {
   en: {
     home: "Home",
@@ -165,25 +164,6 @@ document.querySelectorAll("[data-email-form]").forEach((form) => {
     window.location.href = mailto;
   });
 });
-
-const adminGate = document.querySelector("[data-admin-gate]");
-if (adminGate) {
-  const passwordInput = document.querySelector("#gate-password");
-  const gateStatus = document.querySelector("[data-gate-status]");
-  adminGate.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const password = String(passwordInput?.value || "").trim();
-    if (password !== DEFAULT_ADMIN_PASSWORD) {
-      if (gateStatus) gateStatus.textContent = LANGUAGE_TEXT[getStoredLanguage()]?.wrongPassword || "Wrong password. Please try again.";
-      if (passwordInput) passwordInput.focus();
-      return;
-    }
-    localStorage.setItem("dr-admin-auth", "true");
-    const next = new URLSearchParams(window.location.search).get("next");
-    if (next === "events.html") sessionStorage.setItem("dr-events-access", "true");
-    window.location.href = ["add-video.html", "events.html"].includes(next) ? next : "add-video.html";
-  });
-}
 
 if (!localStorage.getItem("dr-language")) {
   showLanguageSelector();
